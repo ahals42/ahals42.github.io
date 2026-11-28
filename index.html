@@ -4,28 +4,92 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aidan Halley</title>
+  <meta name="description" content="Aidan Halley researches language models for health." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
-  <div class="page">
-    <h1 class="name">Aidan Halley</h1>
-
-    <nav class="links">
-      <a class="btn" href="projects.html">Projects</a>
-      <a class="btn" href="https://github.com/ahals42" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/aidan-halley-20828033a/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://scholar.google.ca/citations?hl=en&tzom=420&user=xOD7vtMAAAAJ&view_op=list_works&gmla=ACrTK9Xo9OO9KDEe45qgVLy29blPCcKTGhKBNOqZ0ymLu3zqQoNwrl5S8_ZvEqe240xzkVQhTOw2a6KYh9vsBNSh" target="_blank" rel="noopener">Publications</a>
-      <a class="btn" href="interests.html">Interests</a>
-      <a class="btn" href="mailto:aidanhalley@rogers.com">Email</a>
+  <header class="top">
+    <nav>
+      <a href="resume.html" target="_blank">Resume</a>
+      <a href="mailto:ahalley@uvic.ca">Email</a>
+      <a href="https://www.linkedin.com/in/aidan-halley-20828033a/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/ahals42" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://scholar.google.ca/citations?user=xOD7vtMAAAAJ" target="_blank" rel="noopener">Scholar</a>
     </nav>
+  </header>
 
-    <p class="about">
-      I am an MSc candidate in the Digital Health Lab at the University of Victoria, BC, Canada. My research explores developing and evaluating generative AI chatbots for physical activity behaviour change coaching.
-      I am joining PointClickCare's Advanced Technology team as an Associate Applied Researcher, Intern this fall 2026.
-    </p>
-  </div>
+  <main>
+    <div class="intro">
+      <h1>Hi, I'm Aidan Halley.</h1>
+      <p>I'm a master's student at the University of Victoria, in the Digital Health Lab. The lab's mission is to use technology to promote healthy lifestyles and improve health outcomes. My project is focused on developing chatbots to support physical activity behaviour change. I'm also an applied researcher intern on the Advanced Technology team at PointClickCare, working on model training for long-term and post-acute care to improve clinical workflows and risk detection. I will be defending my thesis in spring 2027, and I'm looking for applied scientist, research scientist, applied researcher or related roles starting then.</p>
+    </div>
+
+    <figure class="wide">
+      <img src="media/poster-presentation.jpg" width="1600" height="1200" alt="Aidan Halley standing beside their research poster" />
+      <figcaption>Presenting my thesis work at UVic Health Research Day, 2026</figcaption>
+    </figure>
+
+    <section class="feature">
+      <div>
+        <h2>Reframing Retirement coach</h2>
+        <p>My thesis is the development and evaluation of a chatbot that helps recently retired adults plan physical activity, built for a randomized controlled trial. It retrieves from the program's lessons to answer questions and says when it doesn't know.</p>
+        <p>Faculty members and graduate students rated its responses to a question set on a custom 4-point TICE rubric. I revised it based on the failures, then they rated it again.</p>
+        <p class="links">
+          <a href="coach.html">Design and findings</a>
+          <a href="reframing-retirement.html">About the program</a>
+          <a href="https://github.com/ahals42/Reframing-Retirement-AI-Coach" target="_blank" rel="noopener">Code</a>
+          <a href="https://github.com/ahals42/Health-Day-Poster" target="_blank" rel="noopener">Poster</a>
+        </p>
+      </div>
+      <figure>
+        <video controls muted playsinline preload="none" poster="media/coach-demo-cover.jpg">
+          <source src="media/coach-demo.mp4" type="video/mp4" />
+        </video>
+        <figcaption>In-app conversation demo (3 min)</figcaption>
+      </figure>
+    </section>
+
+    <section class="demo">
+      <h2>SMARTBot</h2>
+      <p>Does a coach get better when it remembers you and can see your Apple Watch activity? I'm running a study to find out.</p>
+      <figure>
+        <video class="landscape" controls muted playsinline preload="none" poster="media/smartbot-demo-cover.jpg">
+          <source src="media/smartbot-demo.mp4" type="video/mp4" />
+        </video>
+        <figcaption>Demo with a fictional participant and mock activity data (3 mins)</figcaption>
+      </figure>
+      <p class="links">
+        <a href="https://github.com/ahals42/MVPA-Chatbot" target="_blank" rel="noopener">Code</a>
+      </p>
+    </section>
+
+    <section class="row">
+      <h2>Also working on</h2>
+      <div>
+        <h3>PointClickCare</h3>
+        <p>I'm working on projects connected to these products:</p>
+        <ul>
+          <li><a href="https://pointclickcare.com/software-packages/nursing-support-package/" target="_blank" rel="noopener">Resident Status</a>: fine-tuning, prompt optimization and evaluation for a clinical language task</li>
+          <li><a href="https://pointclickcare.com/resource/skilled-nursing-software/solution-sheets/predictive-return-hospital-report-solution-sheet/" target="_blank" rel="noopener">Predictive Return to Hospital</a>: moving the language model step that supports the risk score to a new model</li>
+          <li><a href="https://pointclickcare.com/press-releases/pointclickcare-launches-vox-advantage-ai-powered-voice-documentation/" target="_blank" rel="noopener">Vox Advantage</a>: organizing clinical forms to support automated form filling</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="row">
+      <h2>Resume</h2>
+      <div>
+        <p><a href="resume.html" target="_blank">View my resume</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Feel free to say hello.</p>
+    <a href="mailto:ahalley@uvic.ca">ahalley@uvic.ca</a>
+  </footer>
 </body>
 </html>

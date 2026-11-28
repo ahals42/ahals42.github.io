@@ -1,0 +1,4 @@
+# raw originals (may carry location data); publish the copies in media/
+*.heic
+*.mov
+/*.mp4

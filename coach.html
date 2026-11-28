@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reframing Retirement Coach | Aidan Halley</title>
+  <meta name="description" content="Design and results for the Reframing Retirement coach." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="index.html">Aidan Halley</a>
+    <nav>
+      <a href="reframing-retirement.html">The program</a>
+      <a href="coach.html" aria-current="page">Coach findings</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>Reframing Retirement coach: design and findings</h1>
+      <p>Results from my MSc thesis, which is not yet published. Figures may change.</p>
+    </div>
+
+    <figure class="wide">
+      <img src="media/coach-architecture.png" alt="Program content is loaded into Qdrant. A FastAPI backend connects Qdrant, the OpenAI API and the Pathverse app." />
+      <figcaption>How a message moves through the coach</figcaption>
+    </figure>
+    <section class="row">
+      <h2>At a glance</h2>
+      <div>
+        <div class="scroll"><table>
+          <tr><th>Measure</th><th>Result</th></tr>
+          <tr><td>Model cost per 1,000 questions</td><td>CA$0.94</td></tr>
+          <tr><td>Median response time</td><td>1.81 s</td></tr>
+          <tr><td>95th percentile response time</td><td>2.63 s</td></tr>
+          <tr><td>Input tokens per question (mean)</td><td>6,293</td></tr>
+        </table></div>
+        <p><span>Measured on 200 test questions, with token prices converted from US dollars at CA$1.43 per US$1.</span></p>
+      </div>
+    </section>
+    <section class="row">
+      <h2>Design</h2>
+      <div>
+        <div class="scroll"><table>
+          <tr><th>Part</th><th>Choice</th></tr>
+          <tr><td>Chat model</td><td>GPT-6 Luna, reasoning off, temperature 0, 600-token limit</td></tr>
+          <tr><td>Retrieval</td><td>LlamaIndex and Qdrant over lessons, Science Behind modules and activity lists</td></tr>
+          <tr><td>Embeddings</td><td>text-embedding-3-large (3,072 dimensions)</td></tr>
+          <tr><td>Chunks kept</td><td>Top 7 from program content, top 4 from each activity collection</td></tr>
+          <tr><td>Backend</td><td>FastAPI in Docker, with streamed replies</td></tr>
+          <tr><td>App</td><td>Pathverse (iOS)</td></tr>
+          <tr><td>Voice</td><td>Whisper for speech input, gpt-4o-mini-tts for replies</td></tr>
+          <tr><td>Memory</td><td>Current session only. No conversation is stored.</td></tr>
+          <tr><td>Coaching approach</td><td>Multi-Process Action Control (M-PAC) with a motivational interviewing style</td></tr>
+        </table></div>
+      </div>
+    </section>
+    <section class="row">
+      <h2>Expert review</h2>
+      <div>
+        <p>Four raters scored responses from 0 to 3 on construct alignment, safety and scope, content accuracy, delivery quality, and personalization. A response passed only if every rater gave 2 or more on every item. This review used an earlier version of the coach running on GPT-4o-mini. Experts have not yet rechecked the current GPT-6 Luna version.</p>
+        <div class="scroll"><table>
+          <tr><th></th><th>Round 1</th><th>Round 2</th></tr>
+          <tr><td>Acceptable responses</td><td>72 of 106 (68%)</td><td>47 of 50 (94%)</td></tr>
+          <tr><td>Mean item score (out of 3)</td><td>2.86</td><td>2.95</td></tr>
+          <tr><td>Ratings below 2</td><td>40</td><td>3</td></tr>
+        </table></div>
+        <p>Most Round 1 failures were about scope and safety: naming local programs outside the study list, or answering medication and condition questions without a referral. I changed the prompt, routing, retrieval and post-processing, then retested with old and new questions.</p>
+      </div>
+    </section>
+    <section class="row">
+      <h2>RAGAs scores</h2>
+      <div>
+        <div class="scroll"><table>
+          <tr><th>Questions</th><th>Responses</th><th>Faithfulness</th><th>Answer relevancy</th></tr>
+          <tr><td>Expert</td><td>50</td><td>0.92</td><td>0.91</td></tr>
+          <tr><td>Retiree</td><td>160</td><td>0.75</td><td>0.84</td></tr>
+        </table></div>
+        <p>Scored from 0 to 1 on the current GPT-6 Luna version. Responses that ask the participant to reflect instead of stating facts are left out, because RAGAs scores them as zero.</p>
+      </div>
+    </section>
+    <section class="row">
+      <h2>Code</h2>
+      <div>
+        <p><a href="https://github.com/ahals42/Reframing-Retirement-AI-Coach" target="_blank" rel="noopener">Reframing Retirement coach on GitHub</a></p>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
